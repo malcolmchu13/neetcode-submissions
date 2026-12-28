@@ -1,0 +1,45 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
+       # res = []
+#
+ #       def dfs(node, depth):
+ #           if not node:
+ #              return None
+ #           if depth == len(res):
+  #              res.append(node.val)
+
+   #         dfs(node.right, depth + 1)
+    #        dfs(node.left, depth + 1)
+
+     ##   dfs(root, 0)
+       # return res
+        if not root: 
+            return []       
+        q = deque()
+        node = root
+        q.append(node)
+        res = []
+
+        while q: 
+            level_size = len(q)  
+            current_level = []
+
+            for _ in range(level_size):
+                node = q.popleft()
+                current_level.append(node.val)
+            
+                if node.left:
+                    q.append(node.left)
+                if node.right:
+                    q.append(node.right)
+                
+            res.append(current_level[level_size - 1])
+        return res
+     
